@@ -17,10 +17,14 @@ export const configApp = {
     },
     {
       name: 'Usage',
-      language: 'tsx',
-      content: `import DarkModeVue from 'darkmode-vue'
+      language: 'html',
+      content: `<script setup>
+import DarkModeVue from 'darkmode-vue'
+</script>
 
-<DarkModeVue />`,
+<template>
+  <DarkModeVue />
+</template>`,
     },
   ],
 }

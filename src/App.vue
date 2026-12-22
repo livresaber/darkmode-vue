@@ -8,20 +8,26 @@ const { mode, toggleMode } = useDarkModeVue()
 
 <template>
   <Nucleus :config="configApp">
+  <NucleusBox class="example" title="Default">
+    <NucleusCode language="html">
+      {{`<DarkModeVue />`}}
+    </NucleusCode>
+    <DarkModeVue />
+  </NucleusBox>
   <NucleusBox class="example" title="Prop hiddenLabel">
-    <NucleusCode language="tsx">
+    <NucleusCode language="html">
       {{`<DarkModeVue :hiddenLabel="true" />`}}
     </NucleusCode>
     <DarkModeVue :hiddenLabel="true" />
   </NucleusBox>
   <NucleusBox class="example" title="Prop hiddenIcon">
-    <NucleusCode language="tsx">
+    <NucleusCode language="html">
       {{`<DarkModeVue :hiddenIcon="true" />`}}
     </NucleusCode>
     <DarkModeVue :hiddenIcon="true" />
   </NucleusBox>
-  <NucleusBox class="example" title="Prop labelDark and labelLigh">
-    <NucleusCode language="tsx">
+  <NucleusBox class="example" title="Props labelDark and labelLight">
+    <NucleusCode language="html">
       {{`<DarkModeVue
   labelDark="Tema escuro"
   labelLight="Tema claro"
@@ -32,8 +38,8 @@ const { mode, toggleMode } = useDarkModeVue()
       labelLight="Tema claro"
     />
   </NucleusBox>
-  <NucleusBox class="example" title="Slot change icon and label custom">
-    <NucleusCode language="tsx">
+  <NucleusBox class="example" title="Slots for custom icons and labels">
+    <NucleusCode language="html">
       {{`<DarkModeVue>
   <template #iconDark>
     <svg></svg>
@@ -78,25 +84,27 @@ body.darkmode {
   --dm-color-background: #222;
 }`}}
     </NucleusCode>
-    <p>Create your variable colors and update this with class .darkmode.</p>
+    <p>Create your color variables and update them with the <code>.darkmode</code> class.</p>
   </NucleusBox>
-  <NucleusBox class="example" title="Usage useDarkModeVue with toggleMode and mode value">
-    <NucleusCode language="tsx">
-      {{`import { useDarkModeVue } from 'darkmode-vue';
+  <NucleusBox class="example" title="Composable useDarkModeVue">
+    <NucleusCode language="html">
+      {{`<script setup>
+import { useDarkModeVue } from 'darkmode-vue'
 
-const { mode, toggleMode } = useDarkModeVue();
+const { mode, toggleMode } = useDarkModeVue()
+</script>
 
-<button @click="toggleMode">DarkModeVue \{\{ mode \}\}</button>
-`}}
+<template>
+  <button @click="toggleMode">DarkModeVue \{\{ mode \}\}</button>
+</template>`}}
     </NucleusCode>
 
-    <button class="btn-custom" @click="toggleMode">DarkModeVue {{ mode }}</button>
-
-    <h3>Description class of components</h3>
-    <p>If DarkModeVue usage in a page, a class in body document is update with darkmode.</p>
-    <p>In LocalStorage is created a key store with value current mode.</p>
-    <p>Do you usage children body.darkmode styles for your application.</p>
-    <p>I recommend create a variables colors in css and update this with toggle class of body document.</p>
+    <button class="nucleus-button" type="button" @click="toggleMode">DarkModeVue {{ mode }}</button>
+  </NucleusBox>
+  <NucleusBox class="example" title="How it works">
+    <p>When DarkModeVue is on a page, the <code>darkmode</code> or <code>lightmode</code> class is set on the document body.</p>
+    <p>The current mode is saved in localStorage under the <code>darkmode</code> key.</p>
+    <p>Use <code>body.darkmode</code> in your styles, ideally with CSS color variables that change with the body class.</p>
   </NucleusBox>
   </Nucleus>
 </template>
@@ -105,18 +113,17 @@ const { mode, toggleMode } = useDarkModeVue();
 .btn-mode.hiddenLabel.darkmode-button {
   display: none;
 }
-.btn-custom {
-  width: 200px;
-  padding: 1rem;
-  margin: 2rem auto 0;
-}
 .example {
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
   align-items: flex-start;
+  gap: 1rem;
 }
-.example button {
-  margin: 1rem 0;
+.example p {
+  margin: 0;
+}
+/* Only the demo buttons: the code block copy button keeps its own spacing */
+.example > button {
+  margin: 0;
 }
 </style>
