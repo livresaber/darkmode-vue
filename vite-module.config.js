@@ -1,31 +1,27 @@
 import { fileURLToPath, URL } from 'node:url'
-import { resolve } from 'path'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import svgLoader from 'vite-svg-loader'
-import VitePluginStyleInject from 'vite-plugin-style-inject'
+import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    VitePluginStyleInject(),
-    vue(),
-    svgLoader({
-      svgo: false
-    })
+    cssInjectedByJsPlugin(),
+    vue()
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/main-darkmode.js'),
+      entry: resolve(import.meta.dirname, 'src/main-darkmode.js'),
       name: 'DarkModeVue',
       // the proper extensions will be added
       fileName: 'darkmode-vue'
     },
     rollupOptions: {
-      // make sure to externalize deps that shouldn't be bundled
-      // into your library
+      // vue is provided by the app (peerDependency) and must not be bundled
       external: ['vue'],
       output: {
+        exports: 'named',
         // Provide global variables to use in the UMD build
         // for externalized deps
         globals: {

@@ -1,10 +1,10 @@
 <script setup>
 import { toggleMode, mode } from '../store'
-import { useSlots } from 'vue';
+import { computed, useSlots } from 'vue';
 const slots = useSlots()
 const props = defineProps(['labelDark', 'labelLight', 'hiddenIcon', 'hiddenLabel'])
-const textDark = props.labelDark ? props.labelDark : 'DarkMode'
-const textLight = props.labelLight ? props.labelLight : 'LightMode'
+const textDark = computed(() => props.labelDark ? props.labelDark : 'DarkMode')
+const textLight = computed(() => props.labelLight ? props.labelLight : 'LightMode')
 </script>
 
 <template>
