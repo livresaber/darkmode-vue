@@ -5,15 +5,28 @@ A component darkmode injection in your document page with vue.js
 <a href="https://darkmode-vue.web.app" target="_blank">Live Preview</a>
 
 Install
-```js
-npm install --save darkmode-vue
+```bash
+npm install darkmode-vue
 ```
+
+## Compatibility
+
+| darkmode-vue | Vue |
+| --- | --- |
+| 0.5.x | 3.4.x / 3.5.x (SSR-safe, e.g. Nuxt) |
+| ≤ 0.4.x | 3.x (installs extra copies of its own packages; please upgrade) |
+
+Development (this repository) requires Node.js `^22.22.3 || ^24.15.0`.
 
 Usage basic
 ```vue
+<script setup>
 import DarkModeVue from 'darkmode-vue';
+</script>
 
-<DarkModeVue />
+<template>
+  <DarkModeVue />
+</template>
 ```
 
 Prop hiddenLabel
@@ -51,11 +64,15 @@ Slot change icon and label custom
 
 Usage useDarkModeVue with toggleMode and mode value
 ```vue
+<script setup>
 import { useDarkModeVue } from 'darkmode-vue';
 
 const { mode, toggleMode } = useDarkModeVue();
+</script>
 
-<button @click="toggleMode">DarkModeVue {{ mode }}</button>
+<template>
+  <button @click="toggleMode">DarkModeVue {{ mode }}</button>
+</template>
 ```
 
 Style modification and usage in your styles
