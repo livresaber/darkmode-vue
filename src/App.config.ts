@@ -4,6 +4,7 @@ const appVersion = pkg.version;
 
 export const configApp = {
   name: 'darkmode-vue',
+  packageManagers: ['pnpm', 'yarn', 'bun'] as const,
   npm: 'https://www.npmjs.com/package/darkmode-vue',
   github: 'https://github.com/livresaber/darkmode-vue',
   linkedin: 'https://www.linkedin.com/in/lucasferreiralimax',
